@@ -1,0 +1,13 @@
+# Local Takeout reference dump (never publish)
+_legacy_takeout/
+
+# Editor & OS clutter
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python verification cache
+__pycache__/
+*.pyc

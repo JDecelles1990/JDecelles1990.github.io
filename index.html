@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Jonathan Decelles — Bilingual IT Support, Microsoft 365 & Windows Automation Portfolio (Greater Montreal, QC, Canada)." />
+  <title>Jonathan Decelles — IT Support, M365 &amp; Automation</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <!-- Ambient neon background orbs -->
+  <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-magenta" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-violet" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Jonathan Decelles Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">JD<span class="brand-accent">//IT</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#apps" class="nav-link">
+          <span aria-hidden="true">🧩</span>
+          <span data-i18n="nav.apps">Apps</span>
+        </a>
+        <a href="#homelab" class="nav-link">
+          <span aria-hidden="true">🖥️</span>
+          <span data-i18n="nav.homelab">Homelab</span>
+        </a>
+        <a href="#skills" class="nav-link">
+          <span aria-hidden="true">⚡</span>
+          <span data-i18n="nav.skills">Skills &amp; KB</span>
+        </a>
+        <a href="https://github.com/JDecelles1990" class="nav-link nav-link-external" target="_blank"
+          rel="noopener noreferrer">
+          <span aria-hidden="true">↗</span>
+          <span data-i18n="nav.github">GitHub</span>
+        </a>
+      </nav>
+
+      <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language to French">
+        <span class="lang-pill" data-lang="en">EN</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class="lang-pill" data-lang="fr">FR</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-card glass-panel">
+        <p class="hero-badge" data-i18n="hero.badge">
+          📍 Greater Montreal, QC, Canada • Bilingual EN / FR
+        </p>
+        <h1 class="hero-title">Jonathan Decelles</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Bilingual IT Support, Microsoft 365 &amp; Windows Automation
+        </p>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Hands-on MSP technician building offline-first Python/PySide6 desktop tools, SQLite knowledge workflows, and
+          PowerShell automation for real-world IT support.
+        </p>
+        <div id="hero-links" class="cta-row" aria-label="Profile Links"></div>
+      </div>
+    </section>
+
+    <!-- App Showcase Section -->
+    <section id="apps" class="section container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="sections.appsTitle">
+            Windows &amp; IT Automation Apps
+          </h2>
+          <p class="section-subtitle" data-i18n="sections.appsSubtitle">
+            Click any screenshot to zoom. Every tool links directly to its GitHub repository.
+          </p>
+        </div>
+        <div id="filter-bar" class="filter-bar" role="tablist" aria-label="Filter applications by category"></div>
+      </div>
+
+      <div id="apps-grid" class="apps-grid"></div>
+    </section>
+
+    <!-- IT Homelab Section -->
+    <section id="homelab" class="section container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="sections.homelabTitle">
+            IT Homelab &amp; Core Infrastructure
+          </h2>
+          <p class="section-subtitle" data-i18n="sections.homelabSubtitle">
+            Hands-on Windows Server, Active Directory, networking, and Linux lab environments.
+          </p>
+        </div>
+      </div>
+
+      <div id="homelab-grid" class="homelab-grid"></div>
+    </section>
+
+    <!-- Skills & Knowledge Base Section -->
+    <section id="skills" class="section container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="sections.skillsTitle">
+            Core Skills &amp; Knowledge Base
+          </h2>
+          <p class="section-subtitle" data-i18n="sections.skillsSubtitle">
+            Production MSP tooling, Microsoft cloud administration, and technical documentation hubs.
+          </p>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="skills-grid"></div>
+      <div id="kb-links" class="kb-strip glass-panel"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footer.note">
+        Built with static HTML, CSS &amp; Vanilla JS • Hosted on GitHub Pages
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/JDecelles1990" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://learn.microsoft.com/en-us/users/JonathanDecelles1990" target="_blank"
+          rel="noopener noreferrer">Microsoft Learn</a>
+        <a href="https://sites.google.com/view/jonathandecelles/home" target="_blank" rel="noopener noreferrer">Google
+          Sites KB</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Screenshot Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog glass-panel">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <span id="lightbox-counter" class="lightbox-counter"></span>
+        </div>
+        <button type="button" id="lightbox-close" class="lightbox-icon-btn" aria-label="Close preview">✕</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav-btn" aria-label="Previous screenshot">‹</button>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+        <button type="button" id="lightbox-next" class="lightbox-nav-btn" aria-label="Next screenshot">›</button>
+      </div>
+
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <a id="lightbox-repo" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer"
+          data-i18n="actions.viewGitHub">View on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+
+</html>
