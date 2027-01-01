@@ -450,3 +450,268 @@
     bindEvents();
     renderAll();
 })();
+
+/* ==========================================================================
+   Cyber Neon Aurora FX Controller (Event-Delegated, Idle-Pausing rAF)
+   ========================================================================== */
+(() => {
+    "use strict";
+
+    const FX_STORAGE_KEY = "jd_portfolio_fx";
+    const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchDevice =
+        window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+    let fxEnabled = resolveInitialFx();
+    let rafId = null;
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+
+    function resolveInitialFx() {
+        if (prefersReduced) return false;
+        try {
+            const saved = localStorage.getItem(FX_STORAGE_KEY);
+            if (saved === "off") return false;
+            if (saved === "on") return true;
+        } catch (_) {
+            // Ignore storage restrictions
+        }
+        return true;
+    }
+
+    // 1. Create backdrop cursor aurora element
+    const aurora = document.createElement("div");
+    aurora.className = "cursor-aurora";
+    aurora.setAttribute("aria-hidden", "true");
+    document.body.prepend(aurora);
+
+    // 2. Inject compact ✨ FX toggle beside EN/FR without editing index.html
+    const langToggle = document.getElementById("lang-toggle");
+    let fxBtn = null;
+
+    if (langToggle && langToggle.parentNode) {
+        const controls = document.createElement("div");
+        controls.className = "nav-controls";
+        langToggle.parentNode.insertBefore(controls, langToggle);
+
+        fxBtn = document.createElement("button");
+        fxBtn.type = "button";
+        fxBtn.id = "fx-toggle";
+        fxBtn.className = "fx-toggle";
+        fxBtn.addEventListener("click", () => {
+            fxEnabled = !fxEnabled;
+            try {
+                localStorage.setItem(FX_STORAGE_KEY, fxEnabled ? "on" : "off");
+            } catch (_) {
+                // Ignore storage restrictions
+            }
+            applyFxState();
+        });
+
+        controls.appendChild(fxBtn);
+        controls.appendChild(langToggle);
+    }
+
+    function applyFxState() {
+        document.body.classList.toggle("fx-reduced", !fxEnabled);
+        if (!fxEnabled) {
+            aurora.classList.remove("is-visible");
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        }
+        if (fxBtn) {
+            fxBtn.classList.toggle("is-off", !fxEnabled);
+            fxBtn.setAttribute("aria-pressed", String(fxEnabled));
+            fxBtn.textContent = fxEnabled ? "✨ FX" : "💤 FX";
+            fxBtn.title = fxEnabled ? "Disable neon aurora animations" : "Enable neon aurora animations";
+        }
+    }
+
+    // 3. Smooth interpolated backdrop aurora (auto-stops when pointer settles)
+    function animateAurora() {
+        if (!fxEnabled || document.hidden) {
+            rafId = null;
+            return;
+        }
+
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+        aurora.style.transform = `translate3d(${currentX - 280}px, ${currentY - 280}px, 0)`;
+
+        const dist = Math.abs(targetX - currentX) + Math.abs(targetY - currentY);
+        if (dist > 0.6) {
+            rafId = requestAnimationFrame(animateAurora);
+        } else {
+            rafId = null;
+        }
+    }
+
+    // 4. Delegated pointer tracking for backdrop + per-card spotlight
+    if (!isTouchDevice) {
+        document.addEventListener(
+            "pointermove",
+            (ev) => {
+                if (!fxEnabled) return;
+
+                targetX = ev.clientX;
+                targetY = ev.clientY;
+                if (!aurora.classList.contains("is-visible")) {
+                    aurora.classList.add("is-visible");
+                }
+                if (rafId === null) {
+                    rafId = requestAnimationFrame(animateAurora);
+                }
+
+                const card = ev.target && ev.target.closest
+                    ? ev.target.closest(".app-card, .homelab-card, .skill-card")
+                    : null;
+                if (card) {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty("--mx", `${ev.clientX - rect.left}px`);
+                    card.style.setProperty("--my", `${ev.clientY - rect.top}px`);
+                }
+            },
+            { passive: true }
+        );
+
+        document.addEventListener("pointerleave", () => {
+            aurora.classList.remove("is-visible");
+        });
+    }
+
+    // 5. Delegated colorful click ripple on buttons & filter pills
+    document.addEventListener("pointerdown", (ev) => {
+        if (!fxEnabled) return;
+        const btn = ev.target && ev.target.closest ? ev.target.closest(".btn, .filter-btn") : null;
+        if (!btn) return;
+
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "btn-ripple";
+        ripple.style.left = `${ev.clientX - rect.left}px`;
+        ripple.style.top = `${ev.clientY - rect.top}px`;
+        btn.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    });
+
+    applyFxState();
+})();
+
+/* ==========================================================================
+   3D Magnetic Glass Tilt Controller (App Cards, Synced with ✨ FX Toggle)
+   ========================================================================== */
+(() => {
+    "use strict";
+
+    const isTouchDevice =
+        window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (isTouchDevice) return;
+
+    const MAX_TILT_DEG = 5.5;
+    const MAX_MAGNET_PX = 4;
+
+    let activeCard = null;
+    let pendingEvent = null;
+    let tiltRaf = null;
+
+    function resetCard(card) {
+        if (!card) return;
+        card.classList.remove("is-tilting");
+        card.style.removeProperty("--tilt-x");
+        card.style.removeProperty("--tilt-y");
+        card.style.removeProperty("--mag-x");
+        card.style.removeProperty("--mag-y");
+        card.style.removeProperty("--glare-x");
+        card.style.removeProperty("--glare-y");
+    }
+
+    function applyTiltFrame() {
+        tiltRaf = null;
+        if (!pendingEvent) return;
+
+        const ev = pendingEvent;
+        pendingEvent = null;
+
+        if (document.body.classList.contains("fx-reduced")) {
+            resetCard(activeCard);
+            activeCard = null;
+            return;
+        }
+
+        const card = ev.target && ev.target.closest ? ev.target.closest(".app-card") : null;
+        if (card !== activeCard) {
+            resetCard(activeCard);
+            activeCard = card;
+        }
+
+        if (!activeCard) return;
+
+        const rect = activeCard.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        // Normalized pointer position (-0.5 to +0.5)
+        const nx = Math.max(-0.5, Math.min(0.5, (ev.clientX - rect.left) / rect.width - 0.5));
+        const ny = Math.max(-0.5, Math.min(0.5, (ev.clientY - rect.top) / rect.height - 0.5));
+
+        // Magnetic attract: hovered edge lifts gently toward the pointer
+        const tiltX = (ny * 2 * MAX_TILT_DEG).toFixed(2);
+        const tiltY = (-nx * 2 * MAX_TILT_DEG).toFixed(2);
+        const magX = (nx * 2 * MAX_MAGNET_PX).toFixed(2);
+        const magY = (ny * 2 * MAX_MAGNET_PX).toFixed(2);
+        const glareX = `${((nx + 0.5) * 100).toFixed(1)}%`;
+        const glareY = `${((ny + 0.5) * 100).toFixed(1)}%`;
+
+        activeCard.classList.add("is-tilting");
+        activeCard.style.setProperty("--tilt-x", `${tiltX}deg`);
+        activeCard.style.setProperty("--tilt-y", `${tiltY}deg`);
+        activeCard.style.setProperty("--mag-x", `${magX}px`);
+        activeCard.style.setProperty("--mag-y", `${magY}px`);
+        activeCard.style.setProperty("--glare-x", glareX);
+        activeCard.style.setProperty("--glare-y", glareY);
+    }
+
+    document.addEventListener(
+        "pointermove",
+        (ev) => {
+            pendingEvent = ev;
+            if (tiltRaf === null) {
+                tiltRaf = requestAnimationFrame(applyTiltFrame);
+            }
+        },
+        { passive: true }
+    );
+
+    function clearActiveTilt() {
+        pendingEvent = null;
+        if (tiltRaf !== null) {
+            cancelAnimationFrame(tiltRaf);
+            tiltRaf = null;
+        }
+        resetCard(activeCard);
+        activeCard = null;
+    }
+
+    document.addEventListener("pointerleave", clearActiveTilt);
+    window.addEventListener("blur", clearActiveTilt);
+
+    // Clear immediately if the user clicks the ✨ FX toggle while hovering
+    document.addEventListener("click", (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest("#fx-toggle")) {
+            if (document.body.classList.contains("fx-reduced")) {
+                clearActiveTilt();
+            }
+        }
+    });
+})();

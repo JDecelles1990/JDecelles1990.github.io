@@ -955,3 +955,397 @@ button {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================================================
+   Cyber Neon Aurora & Interactive Lighting FX Layer
+   ========================================================================== */
+
+@property --neon-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes neon-border-spin {
+    to {
+        --neon-angle: 360deg;
+    }
+}
+
+@keyframes aurora-drift-a {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(42px, 28px, 0) scale(1.1);
+    }
+}
+
+@keyframes aurora-drift-b {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(-46px, -32px, 0) scale(1.08);
+    }
+}
+
+@keyframes cyber-gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes btn-ripple-expand {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(3.2);
+        opacity: 0;
+    }
+}
+
+/* ---------- Header FX Toggle Grouping ---------- */
+.nav-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.fx-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.32rem 0.68rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: rgba(15, 23, 42, 0.85);
+    color: #a5f3fc;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+        color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.fx-toggle:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.32);
+}
+
+.fx-toggle.is-off {
+    border-color: var(--glass-border);
+    color: var(--text-muted);
+    opacity: 0.75;
+}
+
+/* ---------- Dynamic Mouse-Hover Aurora Backdrop ---------- */
+.cursor-aurora {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    will-change: transform, opacity;
+    background: radial-gradient(circle,
+            rgba(34, 211, 238, 0.24) 0%,
+            rgba(168, 85, 247, 0.17) 36%,
+            rgba(236, 72, 153, 0.11) 60%,
+            transparent 74%);
+    filter: blur(42px);
+    transition: opacity 320ms ease;
+}
+
+.cursor-aurora.is-visible {
+    opacity: 1;
+}
+
+.bg-orb-cyan {
+    animation: aurora-drift-a 18s ease-in-out infinite;
+}
+
+.bg-orb-magenta {
+    animation: aurora-drift-b 22s ease-in-out infinite;
+}
+
+.bg-orb-violet {
+    animation: aurora-drift-a 26s ease-in-out infinite reverse;
+}
+
+/* Shimmering Aurora Top Rail on Hero Card */
+.hero-card::before {
+    background-size: 220% 100%;
+    animation: cyber-gradient-shift 7s ease infinite;
+}
+
+/* ---------- Animated Neon Borders & Pointer Spotlight on Cards ---------- */
+.app-card,
+.homelab-card,
+.skill-card {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Per-card pointer spotlight */
+.app-card::before,
+.homelab-card::before,
+.skill-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
+            rgba(34, 211, 238, 0.20),
+            rgba(168, 85, 247, 0.12) 42%,
+            transparent 72%);
+    transition: opacity 240ms ease;
+}
+
+/* Rotating cyber-neon animated border ring */
+.app-card::after,
+.homelab-card::after,
+.skill-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    background: conic-gradient(from var(--neon-angle),
+            var(--neon-cyan),
+            var(--neon-violet),
+            var(--neon-magenta),
+            var(--neon-emerald),
+            var(--neon-cyan));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 260ms ease;
+}
+
+.app-card:hover::before,
+.homelab-card:hover::before,
+.skill-card:hover::before {
+    opacity: 1;
+}
+
+.app-card:hover::after,
+.homelab-card:hover::after,
+.skill-card:hover::after {
+    opacity: 1;
+    animation: neon-border-spin 3.4s linear infinite;
+}
+
+/* ---------- Colorful Dynamic Buttons, Sheen Sweep & Click Ripple ---------- */
+.btn,
+.filter-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn-primary {
+    background: linear-gradient(120deg,
+            rgba(34, 211, 238, 0.26),
+            rgba(168, 85, 247, 0.30),
+            rgba(236, 72, 153, 0.26),
+            rgba(34, 211, 238, 0.26));
+    background-size: 240% 240%;
+}
+
+.btn-primary:hover {
+    animation: cyber-gradient-shift 3s ease infinite;
+    box-shadow:
+        0 0 18px rgba(34, 211, 238, 0.35),
+        0 0 32px rgba(236, 72, 153, 0.22);
+}
+
+.btn-secondary:hover {
+    border-color: rgba(34, 211, 238, 0.6);
+    background: linear-gradient(120deg,
+            rgba(34, 211, 238, 0.16),
+            rgba(168, 85, 247, 0.22),
+            rgba(236, 72, 153, 0.16));
+    background-size: 200% 200%;
+    animation: cyber-gradient-shift 3.5s ease infinite;
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+}
+
+.filter-btn.is-active {
+    background: linear-gradient(120deg,
+            rgba(34, 211, 238, 0.28),
+            rgba(168, 85, 247, 0.30),
+            rgba(236, 72, 153, 0.26));
+    background-size: 220% 220%;
+    animation: cyber-gradient-shift 4.5s ease infinite;
+}
+
+/* Holographic diagonal sheen sweep on hover */
+.btn::after,
+.filter-btn::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -75%;
+    width: 55%;
+    height: 140%;
+    pointer-events: none;
+    background: linear-gradient(105deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.26) 50%,
+            transparent 100%);
+    transform: skewX(-22deg);
+    transition: left 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn:hover::after,
+.filter-btn:hover::after {
+    left: 135%;
+}
+
+.btn:active,
+.filter-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* Click ripple element spawned by JS */
+.btn-ripple {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+            rgba(34, 211, 238, 0.65) 0%,
+            rgba(236, 72, 153, 0.35) 55%,
+            transparent 75%);
+    animation: btn-ripple-expand 520ms ease-out forwards;
+}
+
+/* ---------- Eco / Reduced-Motion Override ---------- */
+body.fx-reduced .cursor-aurora {
+    display: none !important;
+}
+
+body.fx-reduced .bg-orb,
+body.fx-reduced .hero-card::before,
+body.fx-reduced .app-card::after,
+body.fx-reduced .homelab-card::after,
+body.fx-reduced .skill-card::after,
+body.fx-reduced .btn,
+body.fx-reduced .filter-btn {
+    animation: none !important;
+}
+
+body.fx-reduced .app-card::before,
+body.fx-reduced .homelab-card::before,
+body.fx-reduced .skill-card::before,
+body.fx-reduced .btn::after,
+body.fx-reduced .filter-btn::after {
+    display: none;
+}
+
+@media (hover: none),
+(pointer: coarse) {
+    .cursor-aurora {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   3D Magnetic Glass Tilt on Hover (App Cards)
+   ========================================================================== */
+
+.app-card {
+    transform: perspective(950px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.app-card:hover {
+    transform: perspective(950px) translate3d(var(--mag-x, 0px), calc(-5px + var(--mag-y, 0px)), 0) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.app-card.is-tilting {
+    will-change: transform;
+    transition: transform 90ms ease-out,
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+/* Specular glass glare across screenshot header during tilt */
+.app-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    background: radial-gradient(280px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+            rgba(255, 255, 255, 0.22),
+            rgba(34, 211, 238, 0.10) 40%,
+            transparent 72%);
+    mix-blend-mode: screen;
+    transition: opacity 240ms ease;
+}
+
+.app-card.is-tilting .app-media::after {
+    opacity: 1;
+}
+
+/* Respect Eco FX toggle & touch devices */
+body.fx-reduced .app-card,
+body.fx-reduced .app-card.is-tilting {
+    transform: none;
+    will-change: auto;
+}
+
+body.fx-reduced .app-card:hover {
+    transform: translateY(-4px);
+}
+
+body.fx-reduced .app-media::after {
+    display: none;
+}
+
+@media (hover: none),
+(pointer: coarse) {
+
+    .app-card,
+    .app-card:hover {
+        transform: none;
+    }
+
+    .app-media::after {
+        display: none;
+    }
+}
