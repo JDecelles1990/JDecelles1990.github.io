@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      var m = document.querySelector('meta[name="color-scheme"]');
+      var t = document.querySelector('meta[name="theme-color"]');
+      if (s === "light" || s === "dark") {
+        if (m) m.content = s;
+      }
+      var eff = (s === "light" || s === "dark")
+        ? s
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      if (t) t.content = eff === "light" ? "#f4f8ff" : "#060913";
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" content="#060913" />
+  <meta name="description"
+    content="Jonathan Decelles — Bilingual IT Support Resume (CV) & Cover Letter (Greater Montreal, QC, Canada)." />
+  <title>Jonathan Decelles — Resume &amp; Cover Letter (EN / FR)</title>
+
+  <link rel="canonical" href="https://JDecelles1990.github.io/resume.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="./css/styles.css?v=20270102-0414" />
+</head>
+
+<body data-page="resume">
+  <div class="theme-backdrop" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-magenta" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-violet" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" data-preserve-lang aria-label="Jonathan Decelles Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">JD<span class="brand-accent">//IT</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html#experience" class="nav-link" data-preserve-lang>
+          <span aria-hidden="true">💼</span>
+          <span data-i18n="nav.experience">Experience</span>
+        </a>
+        <a href="./index.html#apps" class="nav-link" data-preserve-lang>
+          <span aria-hidden="true">🧩</span>
+          <span data-i18n="nav.apps">Apps</span>
+        </a>
+        <a href="./index.html#homelab" class="nav-link" data-preserve-lang>
+          <span aria-hidden="true">🖥️</span>
+          <span data-i18n="nav.homelab">Homelab</span>
+        </a>
+        <a href="./resume.html" class="nav-link is-current" aria-current="page" data-preserve-lang>
+          <span aria-hidden="true">📄</span>
+          <span data-i18n="nav.resume">Resume</span>
+        </a>
+        <a href="./index.html#contact" class="nav-link" data-preserve-lang>
+          <span aria-hidden="true">✉</span>
+          <span data-i18n="nav.contact">Contact</span>
+        </a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="cmdk-trigger" class="cmdk-trigger" aria-haspopup="dialog"
+          aria-label="Open command palette (Ctrl+K)">
+          <span aria-hidden="true">⌕</span>
+          <kbd id="cmdk-trigger-kbd">Ctrl+K</kbd>
+        </button>
+        <button type="button" id="theme-toggle" class="theme-toggle">
+          <span class="theme-pill theme-pill-dark" aria-hidden="true">🌙</span>
+          <span class="theme-sep" aria-hidden="true">/</span>
+          <span class="theme-pill theme-pill-light" aria-hidden="true">☀️</span>
+          <span class="visually-hidden theme-sr-to-light" data-i18n="theme.toLightAria">Switch to light mode</span>
+          <span class="visually-hidden theme-sr-to-dark" data-i18n="theme.toDarkAria">Switch to dark mode</span>
+        </button>
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language to French">
+          <span class="lang-pill" data-lang="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-pill" data-lang="fr">FR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container resume-main">
+    <div class="resume-toolbar">
+      <div class="resume-toolbar-left">
+        <a href="./index.html" class="btn btn-secondary btn-sm" data-preserve-lang data-i18n="actions.backToPortfolio">
+          ← Back to Portfolio
+        </a>
+      </div>
+      <div class="resume-toolbar-right">
+        <a id="resume-download-pdf" href="./assets/docs/Jonathan-Decelles-Resume-EN.pdf"
+          class="btn btn-primary btn-sm" download="Jonathan-Decelles-Resume-EN.pdf">
+          <span aria-hidden="true">⬇</span>
+          <span data-i18n="actions.downloadPdf">Download PDF</span>
+        </a>
+        <button type="button" id="resume-print-btn" class="btn btn-secondary btn-sm">
+          <span aria-hidden="true">🖨️</span>
+          <span data-i18n="actions.printPdf">Print / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="resume-page-head">
+      <h1 class="hero-title resume-page-title" data-i18n="resumePage.heading">Resume &amp; Cover Letter</h1>
+      <p class="section-subtitle" data-i18n="resumePage.subtitle">
+        Sanitized recruiter-ready web edition synchronized with downloadable PDFs (phone and street address omitted).
+      </p>
+    </div>
+
+    <div class="resume-tabs">
+      <div class="resume-tablist" role="tablist" aria-label="Document view" id="resume-tablist">
+        <button type="button" id="tab-resume" class="resume-tab" role="tab" aria-selected="true"
+          data-doc="resume" data-i18n="resumePage.tabResume">Full Resume (CV)</button>
+        <button type="button" id="tab-letter" class="resume-tab" role="tab" aria-selected="false"
+          tabindex="-1" data-doc="letter" data-i18n="resumePage.tabCoverLetter">Cover Letter</button>
+      </div>
+
+      <div id="panel-resume" class="resume-tabpanel" role="tabpanel" aria-labelledby="tab-resume" tabindex="0">
+        <div id="resume-doc-root" class="resume-sheet glass-panel"></div>
+      </div>
+
+      <div id="panel-letter" class="resume-tabpanel" role="tabpanel" aria-labelledby="tab-letter" hidden="until-found">
+        <div id="letter-doc-root" class="resume-sheet letter-sheet glass-panel"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <p class="footer-note" data-i18n="footer.note">
+          Built with static HTML, CSS &amp; Vanilla JS • Hosted on GitHub Pages
+        </p>
+        <p id="footer-meta" class="footer-meta" hidden></p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/JDecelles1990" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://learn.microsoft.com/en-us/users/JonathanDecelles1990" target="_blank"
+          rel="noopener noreferrer">Microsoft Learn</a>
+        <a href="https://sites.google.com/view/jonathandecelles/home" target="_blank" rel="noopener noreferrer">Google
+          Sites KB</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Command Palette (Ctrl+K) -->
+  <dialog id="cmdk-dialog" class="cmdk-dialog" closedby="any" aria-labelledby="cmdk-title">
+    <div class="cmdk-shell">
+      <h1 id="cmdk-title" class="visually-hidden" data-i18n="palette.title">Command Palette</h1>
+      <div class="cmdk-header">
+        <span class="cmdk-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="cmdk-input" class="cmdk-input" role="combobox" aria-expanded="true"
+          aria-controls="cmdk-list" aria-autocomplete="list" aria-labelledby="cmdk-title" autocomplete="off"
+          spellcheck="false" autofocus placeholder="Search apps, homelab nodes, focus modes, or actions..." />
+        <button type="button" id="cmdk-close" class="cmdk-esc-btn" aria-label="Close command palette">Esc</button>
+      </div>
+      <div class="cmdk-results">
+        <div id="cmdk-list" class="cmdk-list" role="listbox" aria-labelledby="cmdk-title"></div>
+        <p id="cmdk-empty" class="cmdk-empty" hidden data-i18n="palette.empty">No matching commands found.</p>
+      </div>
+      <div class="cmdk-footer">
+        <span id="cmdk-footer-hint" data-i18n="palette.footerHint">↑↓ Navigate • Enter Run • Esc Close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./js/data.js?v=20270102-0414"></script>
+  <script src="./js/app.js?v=20270102-0414"></script>
+</body>
+
+</html>

@@ -20,3 +20,4 @@
 Run in PowerShell:
 1. `python scripts/verify_site.py` (must exit 0: verifies EN/FR key parity, local `assets/` paths, and `.nojekyll` presence).
 2. `git status --short` (confirm `_legacy_takeout/` is ignored and no stray files exist).
+3. Whenever CSS or JS files change, publish with `.\scripts\publish.ps1` (or bump `?v=` on `styles.css`, `data.js`, and `app.js` in `index.html`).

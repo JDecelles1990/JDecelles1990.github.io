@@ -4,6 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      var m = document.querySelector('meta[name="color-scheme"]');
+      var t = document.querySelector('meta[name="theme-color"]');
+      if (s === "light" || s === "dark") {
+        if (m) m.content = s;
+      }
+      var eff = (s === "light" || s === "dark")
+        ? s
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      if (t) t.content = eff === "light" ? "#f4f8ff" : "#060913";
+    } catch (_) {}
+  </script>
   <meta name="theme-color" content="#060913" />
   <meta name="description"
     content="Jonathan Decelles — Bilingual IT Support, Microsoft 365 & Windows Automation Portfolio (Greater Montreal, QC, Canada)." />
@@ -35,10 +50,12 @@
     content="Bilingual (EN/FR) IT portfolio: PySide6 desktop tools, PowerShell automation, Microsoft 365 & IT Homelab." />
   <meta name="twitter:image" content="https://JDecelles1990.github.io/assets/icons/og-preview.png" />
 
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/styles.css?v=20270102-0414" />
 </head>
 
 <body>
+  <!-- Overall animated color-changing ambient mesh backdrop -->
+  <div class="theme-backdrop" aria-hidden="true"></div>
   <!-- Ambient neon background orbs -->
   <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-magenta" aria-hidden="true"></div>
@@ -53,6 +70,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#experience" class="nav-link">
+          <span aria-hidden="true">💼</span>
+          <span data-i18n="nav.experience">Experience</span>
+        </a>
         <a href="#apps" class="nav-link">
           <span aria-hidden="true">🧩</span>
           <span data-i18n="nav.apps">Apps</span>
@@ -61,22 +82,35 @@
           <span aria-hidden="true">🖥️</span>
           <span data-i18n="nav.homelab">Homelab</span>
         </a>
-        <a href="#skills" class="nav-link">
-          <span aria-hidden="true">⚡</span>
-          <span data-i18n="nav.skills">Skills &amp; KB</span>
+        <a href="./resume.html" class="nav-link" data-preserve-lang>
+          <span aria-hidden="true">📄</span>
+          <span data-i18n="nav.resume">Resume</span>
         </a>
-        <a href="https://github.com/JDecelles1990" class="nav-link nav-link-external" target="_blank"
-          rel="noopener noreferrer">
-          <span aria-hidden="true">↗</span>
-          <span data-i18n="nav.github">GitHub</span>
+        <a href="#contact" class="nav-link">
+          <span aria-hidden="true">✉</span>
+          <span data-i18n="nav.contact">Contact</span>
         </a>
       </nav>
 
-      <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language to French">
-        <span class="lang-pill" data-lang="en">EN</span>
-        <span class="lang-sep" aria-hidden="true">/</span>
-        <span class="lang-pill" data-lang="fr">FR</span>
-      </button>
+      <div class="nav-controls">
+        <button type="button" id="cmdk-trigger" class="cmdk-trigger" aria-haspopup="dialog"
+          aria-label="Open command palette (Ctrl+K)">
+          <span aria-hidden="true">⌕</span>
+          <kbd id="cmdk-trigger-kbd">Ctrl+K</kbd>
+        </button>
+        <button type="button" id="theme-toggle" class="theme-toggle">
+          <span class="theme-pill theme-pill-dark" aria-hidden="true">🌙</span>
+          <span class="theme-sep" aria-hidden="true">/</span>
+          <span class="theme-pill theme-pill-light" aria-hidden="true">☀️</span>
+          <span class="visually-hidden theme-sr-to-light" data-i18n="theme.toLightAria">Switch to light mode</span>
+          <span class="visually-hidden theme-sr-to-dark" data-i18n="theme.toDarkAria">Switch to dark mode</span>
+        </button>
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language to French">
+          <span class="lang-pill" data-lang="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-pill" data-lang="fr">FR</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -95,7 +129,61 @@
           Hands-on MSP technician building offline-first Python/PySide6 desktop tools, SQLite knowledge workflows, and
           PowerShell automation for real-world IT support.
         </p>
+        <p class="hero-target-roles" data-i18n="hero.targetRoles">
+          Target Roles: L1–L2 IT Support • MSP Technician • Junior SysAdmin
+        </p>
         <div id="hero-links" class="cta-row" aria-label="Profile Links"></div>
+        <div id="focus-bar" class="focus-bar"></div>
+        <div class="print-only print-contact-bar">
+          <span>Jonathan_Decelles1990@hotmail.com</span>
+          <span aria-hidden="true">•</span>
+          <span>https://JDecelles1990.github.io</span>
+          <span aria-hidden="true">•</span>
+          <span>https://github.com/JDecelles1990</span>
+          <span aria-hidden="true">•</span>
+          <span>https://www.linkedin.com/in/JonathanDecelles</span>
+          <span aria-hidden="true">•</span>
+          <span>https://sites.google.com/view/jonathandecelles/home</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Hire Me Strip -->
+    <section id="why-hire-me" class="section section-compact container">
+      <div class="section-header section-header-compact">
+        <div>
+          <h2 class="section-title" data-i18n="sections.whyTitle">Why Hire Me</h2>
+          <p class="section-subtitle" data-i18n="sections.whySubtitle">
+            Field-tested MSP support combined with automation tooling and clear bilingual communication.
+          </p>
+        </div>
+      </div>
+      <div id="why-grid" class="why-grid"></div>
+    </section>
+
+    <!-- Experience & Certifications Snapshot -->
+    <section id="experience" class="section container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="sections.experienceTitle">
+            Experience &amp; Certifications
+          </h2>
+          <p class="section-subtitle" data-i18n="sections.experienceSubtitle">
+            Real-world MSP, enterprise remote support, and high-trust peer training across Quebec and Canada.
+          </p>
+        </div>
+      </div>
+      <div id="experience-timeline" class="experience-timeline"></div>
+      <div id="certs-education" class="certs-edu-grid"></div>
+      <div class="experience-footer-cta">
+        <a href="./resume.html" class="btn btn-primary" data-preserve-lang data-i18n="actions.fullResumeCta">
+          Open Full Resume &amp; Cover Letter →
+        </a>
+        <a id="exp-download-pdf" href="./assets/docs/Jonathan-Decelles-Resume-EN.pdf"
+          class="btn btn-secondary" download="Jonathan-Decelles-Resume-EN.pdf">
+          <span aria-hidden="true">⬇</span>
+          <span data-i18n="actions.downloadPdf">Download PDF</span>
+        </a>
       </div>
     </section>
 
@@ -129,7 +217,9 @@
         </div>
       </div>
 
+      <div id="homelab-topology" class="topo-panel glass-panel"></div>
       <div id="homelab-grid" class="homelab-grid"></div>
+      <div id="homelab-checklist" class="homelab-checklist glass-panel"></div>
     </section>
 
     <!-- Skills & Knowledge Base Section -->
@@ -148,14 +238,32 @@
       <div id="skills-grid" class="skills-grid"></div>
       <div id="kb-links" class="kb-strip glass-panel"></div>
     </section>
+
+    <!-- Sanitized Prism Contact Card Section -->
+    <section id="contact" class="section container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="sections.contactTitle">
+            Contact &amp; Direct Links
+          </h2>
+          <p class="section-subtitle" data-i18n="sections.contactSubtitle">
+            Direct email and verified public profiles — phone number and street address intentionally omitted.
+          </p>
+        </div>
+      </div>
+      <div id="contact-card" class="contact-card glass-panel"></div>
+    </section>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-note" data-i18n="footer.note">
-        Built with static HTML, CSS &amp; Vanilla JS • Hosted on GitHub Pages
-      </p>
+      <div class="footer-copy">
+        <p class="footer-note" data-i18n="footer.note">
+          Built with static HTML, CSS &amp; Vanilla JS • Hosted on GitHub Pages
+        </p>
+        <p id="footer-meta" class="footer-meta" hidden></p>
+      </div>
       <div class="footer-links">
         <a href="https://github.com/JDecelles1990" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://learn.microsoft.com/en-us/users/JonathanDecelles1990" target="_blank"
@@ -192,8 +300,70 @@
     </div>
   </div>
 
-  <script src="./js/data.js"></script>
-  <script src="./js/app.js"></script>
+  <!-- Native Modal Case-Study Slide-Over Drawer -->
+  <dialog id="case-drawer" class="case-drawer" closedby="any" aria-labelledby="case-drawer-title">
+    <div class="case-drawer-inner">
+      <div class="case-drawer-header">
+        <div class="case-drawer-heading-group">
+          <span id="case-drawer-role" class="case-drawer-role"></span>
+          <h1 id="case-drawer-title" class="case-drawer-title"></h1>
+        </div>
+        <button type="button" id="case-drawer-close" class="lightbox-icon-btn" autofocus
+          aria-label="Close architecture details">✕</button>
+      </div>
+
+      <div class="case-drawer-body">
+        <ul id="case-drawer-stack" class="tag-list case-drawer-stack"></ul>
+
+        <section class="case-drawer-section">
+          <h2 class="case-drawer-section-title" data-i18n="drawer.problemHeading">Operational Bottleneck</h2>
+          <p id="case-drawer-problem" class="case-drawer-text"></p>
+        </section>
+
+        <section class="case-drawer-section">
+          <h2 class="case-drawer-section-title" data-i18n="drawer.architectureHeading">Technical Architecture</h2>
+          <ul id="case-drawer-architecture" class="case-drawer-list"></ul>
+        </section>
+
+        <section class="case-drawer-section case-drawer-section-safety">
+          <h2 class="case-drawer-section-title" data-i18n="drawer.safetyHeading">Operational Safety &amp; Guardrails</h2>
+          <ul id="case-drawer-safety" class="case-drawer-list"></ul>
+        </section>
+      </div>
+
+      <div class="case-drawer-footer">
+        <a id="case-drawer-repo" class="btn btn-primary btn-sm" href="https://github.com/JDecelles1990" target="_blank"
+          rel="noopener noreferrer" data-i18n="actions.viewGitHub">View on GitHub ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Command Palette (Ctrl+K) -->
+  <dialog id="cmdk-dialog" class="cmdk-dialog" closedby="any" aria-labelledby="cmdk-title">
+    <div class="cmdk-shell">
+      <h1 id="cmdk-title" class="visually-hidden" data-i18n="palette.title">Command Palette</h1>
+      <div class="cmdk-header">
+        <span class="cmdk-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="cmdk-input" class="cmdk-input" role="combobox" aria-expanded="true"
+          aria-controls="cmdk-list" aria-autocomplete="list" aria-labelledby="cmdk-title" autocomplete="off"
+          spellcheck="false" autofocus placeholder="Search apps, homelab nodes, focus modes, or actions..." />
+        <button type="button" id="cmdk-close" class="cmdk-esc-btn" aria-label="Close command palette">Esc</button>
+      </div>
+      <div class="cmdk-results">
+        <div id="cmdk-list" class="cmdk-list" role="listbox" aria-labelledby="cmdk-title"></div>
+        <p id="cmdk-empty" class="cmdk-empty" hidden data-i18n="palette.empty">No matching commands found.</p>
+      </div>
+      <div class="cmdk-footer">
+        <span id="cmdk-footer-hint" data-i18n="palette.footerHint">↑↓ Navigate • Enter Run • Esc Close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Copy Link Toast Live Region -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./js/data.js?v=20270102-0414"></script>
+  <script src="./js/app.js?v=20270102-0414"></script>
 </body>
 
 </html>
